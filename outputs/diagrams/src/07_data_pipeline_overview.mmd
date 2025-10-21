@@ -1,0 +1,19 @@
+graph TB
+  subgraph Ingestion
+    I1[Apple Health - HealthKit]
+    I2[SMART on FHIR]
+    I3[Email Receipts - Amazon]
+    I4[Manual-OCR]
+  end
+  I1 --> N1[Normalizer]
+  I2 --> N1
+  I3 --> N2[Parser and Nutrition Mapper]
+  I4 --> N2
+  N1 --> FS[Feature Store]
+  N2 --> FS
+  FS --> RE[Rules Engine]
+  FS --> RC[Recommender]
+  FS --> CO[Coaching]
+  RE --> RC
+  RC --> App[UI Surfaces]
+  CO --> App

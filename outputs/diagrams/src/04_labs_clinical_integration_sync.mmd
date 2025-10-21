@@ -1,0 +1,9 @@
+graph TD
+  L1[Connect SMART on FHIR - Health Records]
+  L1 --> L2[Consent and Scopes]
+  L2 --> L3[Sync Observations-Reports-Conditions-Medications-Allergies]
+  L3 --> L4[Normalize LOINC, Units, Ranges, Flags]
+  L4 --> L5[Update Feature Store]
+  L5 --> R1[Rules Engine Safety Gates]
+  R1 --> RS[Recommends Overrides and Suppressions]
+  L5 --> UI1[Health Records UI → Latest Labs and History]

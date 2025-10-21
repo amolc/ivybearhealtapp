@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant U as User
+  participant A as App
+  participant FS as Feature Store
+  participant R as Rules Engine
+  participant RC as Recommender
+  U->>A: Sign up - Answer questionnaire
+  A->>FS: Store profile, lifestyle, goals
+  A->>R: Evaluate safety gates age-pregnancy-contraindications
+  R->>A: Safety status
+  A->>RC: Initialize regimen suggestion goals  plus  signals
+  RC->>A: Ranked suggestions  plus  rationale
+  A->>U: Show personalized plan  plus  opt-in connectors

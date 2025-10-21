@@ -1,0 +1,8 @@
+graph LR
+  A1[Scheduled Reminder] --> A2{User Action}
+  A2 -- On Time --> A3[Log Dose]
+  A2 -- Snooze/Ignore --> A4[Bandit Update Timing]
+  A3 --> A5[Update Adherence Features]
+  A5 --> A6[Coaching Tips and Micro-challenges]
+  A6 --> A7[Progress View]
+  A4 --> A1

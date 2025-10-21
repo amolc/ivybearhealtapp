@@ -1,0 +1,17 @@
+graph TD
+  A[Open App] --> B{Authenticated?}
+  B -- No --> O[Onboarding and Personalization]
+  B -- Yes --> C[Home]
+  O --> C
+  C --> D[Connectors: Health Records - Apple Health - Email]
+  D --> E[Daily Loop]
+  E --> F[Ingest Meals]
+  E --> G[Sync Labs and Records]
+  E --> H[Track Lifestyle and Signals]
+  H --> I[Vitamin Status]
+  I --> J[Recommendations Safety-Gated]
+  J --> K[Add to Regimen]
+  K --> L[Reminders and Adherence]
+  L --> M[Coaching Tips-Challenges]
+  M --> N[Progress and Outcomes]
+  N --> E

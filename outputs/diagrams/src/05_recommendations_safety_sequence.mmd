@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant U as User
+  participant A as App
+  participant FS as Feature Store
+  participant R as Rules Engine
+  participant RC as Recommender
+  U->>A: Open Vitamin Status - Recommends
+  A->>FS: Fetch recent features dv percent , adherence, labs
+  A->>R: Check safety limits  and  contraindications
+  R->>A: Safety result ok-blocked-needs clinician
+  A->>RC: Request ranked recommendations with rationale
+  RC->>A: Product cards  plus  explainability  plus  confidence
+  A->>U: Display recs -  user adds to regimen

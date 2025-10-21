@@ -1,0 +1,17 @@
+graph LR
+  subgraph Permissions
+    P1[Connect Email Providers Gmail-Outlook-IMAP]
+    P2[Select Senders and Window]
+  end
+  P1 --> P2 --> F[Fetch and Filter Emails]
+  F --> PR[Parse Orders Templates-NER]
+  PR --> N[Normalize Items]
+  N --> M[Nutrition Mapping Menu-USDA-Heuristics]
+  M --> C{Confidence Tier}
+  C -->|High/Med| UI[Meals Inbox + Pop-up]
+  C -->|Low| UI
+  UI --> Q{Consumed?}
+  Q -- Yes --> S{Alone or Shared?}
+  S -- Alone --> R1[Confirm → Rollup Nutrition]
+  S -- Shared --> R2[Portion-Share Count → Rollup]
+  Q -- Not Mine --> X[Archive]
